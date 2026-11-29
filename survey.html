@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <title>Green Survey - Green Horizons</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/survey.js"></script>
 </head>
 <body>
 
-    <!-- Header navigation bar -->
     <header class="header">
         <div class="nav-shell">
             <a href="index.html" class="brand">
@@ -44,31 +44,45 @@
         </div>
 
         <!-- Survey questionnaire form -->
-        <form class="survey-form" onsubmit="return checkSurvey(event);">
+        <form id="surveyForm" class="survey-form" action="#">
             <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 0;">Step 1: Environmental Topics</h3>
             <div class="practice-grid">
                 <label class="practice"><input type="checkbox" name="topic" value="climate"> Climate change</label>
                 <label class="practice"><input type="checkbox" name="topic" value="wildlife"> Wildlife protection</label>
-                <label class="practice"><input type="checkbox" name="practice" value="marine"> Marine life</label>
-                <label class="practice"><input type="checkbox" name="practice" value="renewable"> Renewable energy</label>
+                <label class="practice"><input type="checkbox" name="topic" value="marine"> Marine life</label>
+                <label class="practice"><input type="checkbox" name="topic" value="renewable"> Renewable energy</label>
             </div>
 
             <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 20px;">Step 2: Sustainable Practices</h3>
             <div class="practice-grid">
                 <label class="practice"><input type="checkbox" name="practice" value="water"> Conserve water</label>
                 <label class="practice"><input type="checkbox" name="practice" value="energy"> Save energy</label>
-                <label class="practice"><input type="checkbox" name="practice" value="recycle"> Sort & recycle</label>
+                <label class="practice"><input type="checkbox" name="practice" value="recycle"> Sort &amp; recycle</label>
                 <label class="practice"><input type="checkbox" name="practice" value="trees"> Plant native trees</label>
             </div>
 
-            <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 20px;">Step 3: Written Feedback</h3>
+            <div id="selectionStatus"></div>
+
+            <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 20px;">Step 3: Awareness Level &amp; Written Feedback</h3>
             <label style="display: block; margin-top: 10px; font-size: 13px; font-weight: bold;">
-                Provide your written feedback:
-                <textarea id="feedback" placeholder="Write your thoughts here..." rows="4" required style="width: 100%; margin-top: 5px; box-sizing: border-box;"></textarea>
+                Sustainability awareness level:
+                <select id="awarenessLevel" name="awarenessLevel" style="width: 100%; margin-top: 5px; box-sizing: border-box;">
+                    <option value="">Select level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
             </label>
 
+            <label style="display: block; margin-top: 15px; font-size: 13px; font-weight: bold;">
+                Provide your written feedback:
+                <textarea id="writtenFeedback" placeholder="Write your thoughts here..." rows="4" style="width: 100%; margin-top: 5px; box-sizing: border-box;"></textarea>
+            </label>
+
+            <div id="surveyMessage"></div>
+
             <div style="margin-top: 20px; text-align: right;">
-                <button class="primary-button" type="submit">Submit My Green Pledge</button>
+                <button id="surveySubmitBtn" class="primary-button" type="submit">Submit My Green Pledge</button>
             </div>
         </form>
     </main>
@@ -96,9 +110,9 @@
             </div>
 
             <div>
-                <b>CONNECT & SOCIALS</b>
+                <b>CONNECT &amp; SOCIALS</b>
                 <span style="margin-bottom: 10px;">greenhorizons@imamu.edu.sa</span>
-                
+
                 <b style="margin-top: 15px; margin-bottom: 8px; font-size: 10px; color: #a3c293;">SAUDI GREEN INITIATIVE</b>
                 <div class="social-links-list">
                     <a href="https://x.com/SgiSaudi" target="_blank" rel="noopener">X / Twitter (SGI)</a>
@@ -126,22 +140,6 @@
             <span>For our land. For our future.</span>
         </div>
     </footer>
-
-    <script>
-        // Form validation script for survey submission
-        function checkSurvey(event) {
-            event.preventDefault();
-            var topics = document.querySelectorAll('input[name="topic"]:checked').length;
-            var practices = document.querySelectorAll('input[name="practice"]:checked').length;
-            if (topics === 0 || practices === 0) {
-                alert('Please select at least one topic and one practice.');
-                return false;
-            }
-            alert('Thank you for your green pledge!');
-            location.href = 'index.html';
-            return false;
-        }
-    </script>
 
 </body>
 </html>
