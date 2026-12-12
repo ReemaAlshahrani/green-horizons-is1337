@@ -1,12 +1,9 @@
 <?php
-
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
 session_start();
- require_once "db_connect.php";
+require_once "db_connect.php";
 
 $userId = isset($_SESSION["user_id"]) ? (int)$_SESSION["user_id"] : null;
+$username = $_SESSION["username"] ?? null;
 $serverMessage = "";
 $isSuccess = false;
 
@@ -77,7 +74,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a href="about.php">About Us</a>
             </nav>
             <div>
-                <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold; font-size: 13px;">Sign in</a>
+                <?php if ($username): ?>
+                    <span style="color: #2d5a27; margin-right: 12px; font-weight: bold; font-size: 13px;">
+                        @<?php echo htmlspecialchars($username); ?>
+                    </span>
+                <?php else: ?>
+                    <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold; font-size: 13px;">Sign in</a>
+                <?php endif; ?>
                 <a href="signup.html" class="primary-button">Join the initiative</a>
             </div>
         </div>
@@ -97,6 +100,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
         <form id="surveyForm" class="survey-form" method="post" action="survey.php">
+            <?php if ($username): ?>
+                <p style="font-size: 12px; color: #2d5a27; margin-top: 0;">
+                    Submitting as: <strong><?php echo htmlspecialchars($username); ?></strong>
+                </p>
+            <?php endif; ?>
+
             <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 0;">Step 1: Environmental Topics</h3>
             <div class="practice-grid">
                 <label class="practice"><input type="checkbox" name="topic[]" value="climate"> Climate change</label>

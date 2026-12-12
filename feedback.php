@@ -3,6 +3,10 @@ session_start();
 require_once "db_connect.php";
 
 $userId = isset($_SESSION["user_id"]) ? (int)$_SESSION["user_id"] : null;
+$username = $_SESSION["username"] ?? null;
+$fullName = $_SESSION["full_name"] ?? null;
+$defaultReviewerName = $fullName ?: ($username ?: "");
+
 $serverMessage = "";
 $isSuccess = false;
 
@@ -83,7 +87,13 @@ if ($listResult) {
                 <a href="about.php">About Us</a>
             </nav>
             <div>
-                <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold; font-size: 13px;">Sign in</a>
+                <?php if ($username): ?>
+                    <span style="color: #2d5a27; margin-right: 12px; font-weight: bold; font-size: 13px;">
+                        @<?php echo htmlspecialchars($username); ?>
+                    </span>
+                <?php else: ?>
+                    <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold; font-size: 13px;">Sign in</a>
+                <?php endif; ?>
                 <a href="signup.html" class="primary-button">Join the initiative</a>
             </div>
         </div>
@@ -108,7 +118,7 @@ if ($listResult) {
 
                 <label style="display: block; margin-top: 14px; font-size: 13px; font-weight: bold;">
                     Your Name:
-                    <input type="text" id="reviewerName" name="reviewerName" placeholder="Enter your name" required style="width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; box-sizing: border-box;">
+                    <input type="text" id="reviewerName" name="reviewerName" value="<?php echo htmlspecialchars($defaultReviewerName); ?>" placeholder="Enter your name" required style="width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; box-sizing: border-box;">
                 </label>
 
                 <label style="display: block; margin-top: 14px; font-size: 13px; font-weight: bold;">
