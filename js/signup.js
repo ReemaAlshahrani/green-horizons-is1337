@@ -1,4 +1,3 @@
-
 // Client-side validation and event handling for Sign-up page
 
 var generatedCaptcha = "";
@@ -165,9 +164,6 @@ function validateForm(event) {
         return false;
     }
 
-    if (event && event.preventDefault) {
-        event.preventDefault();
-    }
     messageBox.style.color = "#2d5a27";
     messageBox.innerHTML = "Profile created successfully for " + username + "! Welcome to Green Horizons.";
     return true;
@@ -175,12 +171,12 @@ function validateForm(event) {
 
 // Handle click event on Sign-up button
 function handleSignupClick(event) {
-    validateForm(event);
+    return validateForm(event);
 }
 
 // Handle submit event on Sign-up form
 function handleFormSubmit(event) {
-    validateForm(event);
+    return validateForm(event);
 }
 
 // Register event listeners when page loads
