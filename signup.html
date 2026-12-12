@@ -8,6 +8,7 @@
 </head>
 <body>
 
+    <!-- Header navigation bar -->
     <header class="header">
         <div class="nav-shell">
             <a href="index.html" class="brand">
@@ -20,30 +21,25 @@
             <nav class="nav-links">
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
-                <a href="survey.php">Survey</a>
-                <a href="feedback.php">Feedback</a>
-                <a href="about.php">About Us</a>
+                <a href="survey.html">Survey</a>
             </nav>
             <div>
-                <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold; font-size: 13px;">Sign in</a>
-                <a href="signup.html" class="primary-button" style="padding: 8px 14px; font-size: 13px;">Sign up</a>
+                <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold;">Sign in</a>
+                <a href="signup.html" class="primary-button">Sign up</a>
             </div>
         </div>
     </header>
 
     <main class="survey-page">
+        <!-- Signup registration container -->
         <div class="auth-container">
             <h2 style="color: #173f24; margin-top: 0;">Create Your Profile</h2>
             <p style="font-size: 13px; color: #555;">Fill in the form with your personal details and academic level.</p>
 
-            <form id="signupForm" class="account-form" method="post" action="signup.php">
+            <form id="signupForm" class="account-form" action="signup.php" method="post">
                 <div class="field-row">
-                    <label>Full Name
-                        <input id="fullName" name="fullName" required type="text" placeholder="Your full name">
-                    </label>
-                    <label>Date of Birth
-                        <input id="dob" name="dob" required type="date">
-                    </label>
+                    <label>Full Name <input id="fullName" name="full_name" required type="text" placeholder="Your full name"></label>
+                    <label>Date of Birth <input id="dob" name="dob" required type="date"></label>
                 </div>
 
                 <div class="field-row">
@@ -55,7 +51,7 @@
                         </select>
                     </label>
                     <label>Academic Level
-                        <select id="academicLevel" name="academicLevel" required>
+                        <select id="academicLevel" name="academic_level" required>
                             <option value="" disabled selected>Select</option>
                             <option value="Undergraduate">Undergraduate</option>
                             <option value="Graduate">Graduate</option>
@@ -64,11 +60,9 @@
                 </div>
 
                 <div class="field-row">
-                    <label>College
-                        <input id="college" name="college" required type="text" placeholder="e.g., CCIS">
-                    </label>
+                    <label>College <input id="college" name="college" required type="text" placeholder="e.g., CCIS"></label>
                     <label>Home City
-                        <select id="homeCity" name="homeCity" required>
+                        <select id="homeCity" name="home_city" required>
                             <option value="" disabled selected>Select city</option>
                             <option value="Riyadh">Riyadh</option>
                             <option value="Jeddah">Jeddah</option>
@@ -79,18 +73,12 @@
                 </div>
 
                 <div class="field-row">
-                    <label>Username
-                        <input id="username" name="username" required type="text" placeholder="Username">
-                    </label>
-                    <label>Password
-                        <input id="password" name="password" required type="password" minlength="8" placeholder="At least 8 chars">
-                    </label>
+                    <label>Username <input id="username" name="username" required type="text" placeholder="Username"></label>
+                    <label>Password <input id="password" name="password" required type="password" minlength="8" placeholder="At least 8 chars"></label>
                 </div>
 
                 <div class="field-row">
-                    <label>Re-enter Password
-                        <input id="confirmPassword" name="confirmPassword" required type="password" minlength="8" placeholder="Re-enter password">
-                    </label>
+                    <label>Re-enter Password <input id="confirmPassword" name="confirm_password" required type="password" minlength="8" placeholder="Re-enter password"></label>
                     <div style="display: flex; flex-direction: column; justify-content: center; font-size: 12px;">
                         <span id="passwordFeedback" style="color: #555;">At least 8 chars, 1 uppercase, 1 number</span>
                         <span id="confirmFeedback" style="margin-top: 4px;"></span>
@@ -100,34 +88,37 @@
                 <fieldset style="border: 1px solid #ccc; padding: 10px; border-radius: 4px; margin-top: 5px;">
                     <legend style="font-weight: bold; font-size: 12px; color: #2d5a27;">Environmental Interests</legend>
                     <div class="practice-grid">
-                        <label class="practice"><input type="checkbox" name="interest[]" value="recycling"> Recycling</label>
-                        <label class="practice"><input type="checkbox" name="interest[]" value="afforestation"> Afforestation</label>
-                        <label class="practice"><input type="checkbox" name="interest[]" value="water_saving"> Water Conservation</label>
-                        <label class="practice"><input type="checkbox" name="interest[]" value="clean_energy"> Clean Energy</label>
+                        <label class="practice"><input type="checkbox" name="interests[]" value="recycling"> Recycling</label>
+                        <label class="practice"><input type="checkbox" name="interests[]" value="renewable"> Renewable energy</label>
+                        <label class="practice"><input type="checkbox" name="interests[]" value="wildlife"> Wildlife</label>
+                        <label class="practice"><input type="checkbox" name="interests[]" value="water"> Water conservation</label>
                     </div>
                 </fieldset>
 
-                <div class="field-row" style="align-items: center;">
-                    <div>
-                        <span style="font-size: 12px; font-weight: bold;">CAPTCHA: </span>
-                        <strong id="captchaCode" style="letter-spacing: 3px; background: var(--sand); padding: 6px 10px; border-radius: 4px;"></strong>
+                <fieldset style="border: 1px solid #ccc; padding: 10px; border-radius: 4px; margin-top: 8px;">
+                    <legend style="font-weight: bold; font-size: 12px; color: #2d5a27;">CAPTCHA Verification</legend>
+                    <div class="field-row" style="align-items: center;">
+                        <label style="margin: 0;">Captcha Code:
+                            <strong id="captchaCode" style="display: inline-block; padding: 6px 12px; background-color: #eef4ed; border: 1px solid #2d5a27; border-radius: 4px; letter-spacing: 3px; margin-left: 6px;"></strong>
+                        </label>
+                        <label style="margin: 0;">Enter Captcha
+                            <input id="captchaInput" required type="text" placeholder="Enter code shown">
+                        </label>
                     </div>
-                    <label style="flex: 1;">Enter CAPTCHA
-                        <input id="captchaInput" name="captchaInput" required type="text" placeholder="Type code">
-                    </label>
-                </div>
+                </fieldset>
 
-                <div id="signupMessage"></div>
+                <button id="signupBtn" class="primary-button full" type="submit" style="margin-top: 10px;">Create Profile</button>
 
-                <button id="signupBtn" class="primary-button" type="submit" style="margin-top: 10px;">Create Profile</button>
+                <div id="signupMessage" style="margin-top: 10px; font-size: 13px; font-weight: bold;"></div>
 
-                <p style="text-align: center; margin-top: 10px; font-size: 12px;">
-                    Already have an account? <a href="signin.html" style="color: #2d5a27; font-weight: bold;">Sign in</a>
+                <p style="text-align: center; font-size: 12px; margin-top: 10px;">
+                    Already a member? <a href="signin.html" style="color: #2d5a27; font-weight: bold;">Sign in</a>
                 </p>
             </form>
         </div>
     </main>
 
+    <!-- Site footer with social links and official logos -->
     <footer>
         <div class="footer-main">
             <div>
@@ -146,15 +137,13 @@
                 <b>EXPLORE</b>
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
-                <a href="survey.php">Green Survey</a>
-                <a href="feedback.php">Feedback</a>
-                <a href="about.php">About Us</a>
+                <a href="survey.html">Green Survey</a>
             </div>
 
             <div>
-                <b>CONNECT &amp; SOCIALS</b>
+                <b>CONNECT & SOCIALS</b>
                 <span style="margin-bottom: 10px;">greenhorizons@imamu.edu.sa</span>
-
+                
                 <b style="margin-top: 15px; margin-bottom: 8px; font-size: 10px; color: #a3c293;">SAUDI GREEN INITIATIVE</b>
                 <div class="social-links-list">
                     <a href="https://x.com/SgiSaudi" target="_blank" rel="noopener">X / Twitter (SGI)</a>
@@ -178,7 +167,7 @@
         </div>
 
         <div class="footer-bottom">
-            <span>&copy; 2026 Green Horizons Project &middot; Imam Mohammad Ibn Saud Islamic University</span>
+            <span>©️ 2026 Green Horizons Project · Imam Mohammad Ibn Saud Islamic University</span>
             <span>For our land. For our future.</span>
         </div>
     </footer>

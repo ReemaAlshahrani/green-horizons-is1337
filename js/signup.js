@@ -47,8 +47,13 @@ function checkPasswordStrength(pwd) {
 
 // Live validation on password input event
 function handlePasswordInput() {
-    var pwd = document.getElementById("password").value;
+    var pwdField = document.getElementById("password");
     var feedback = document.getElementById("passwordFeedback");
+    if (!pwdField || !feedback) {
+        return false;
+    }
+
+    var pwd = pwdField.value;
     var status = checkPasswordStrength(pwd);
 
     if (pwd.length === 0) {
@@ -82,9 +87,15 @@ function handlePasswordInput() {
 
 // Live validation on confirm password input event
 function handleConfirmInput() {
-    var pwd = document.getElementById("password").value;
-    var confirmPwd = document.getElementById("confirmPassword").value;
+    var pwdField = document.getElementById("password");
+    var confirmField = document.getElementById("confirmPassword");
     var confirmFeedback = document.getElementById("confirmFeedback");
+    if (!pwdField || !confirmField || !confirmFeedback) {
+        return false;
+    }
+
+    var pwd = pwdField.value;
+    var confirmPwd = confirmField.value;
 
     if (confirmPwd.length === 0) {
         confirmFeedback.style.color = "#555555";
@@ -157,21 +168,17 @@ function validateForm(event) {
         if (event && event.preventDefault) {
             event.preventDefault();
         }
-        messageBox.style.color = "#b02a2a";
-        messageBox.innerHTML = errors.join("<br>");
+        if (messageBox) {
+            messageBox.style.color = "#b02a2a";
+            messageBox.innerHTML = errors.join("<br>");
+        }
         generateCaptcha();
         document.getElementById("captchaInput").value = "";
         return false;
     }
 
-    messageBox.style.color = "#2d5a27";
-    messageBox.innerHTML = "Profile created successfully for " + username + "! Welcome to Green Horizons.";
+    // All client-side checks passed: allow form submission to signup.php
     return true;
-}
-
-// Handle click event on Sign-up button
-function handleSignupClick(event) {
-    return validateForm(event);
 }
 
 // Handle submit event on Sign-up form
@@ -185,7 +192,6 @@ function start() {
 
     var pwdField = document.getElementById("password");
     var confirmField = document.getElementById("confirmPassword");
-    var signupBtn = document.getElementById("signupBtn");
     var signupForm = document.getElementById("signupForm");
 
     if (pwdField) {
@@ -193,9 +199,6 @@ function start() {
     }
     if (confirmField) {
         confirmField.addEventListener("input", handleConfirmInput, false);
-    }
-    if (signupBtn) {
-        signupBtn.addEventListener("click", handleSignupClick, false);
     }
     if (signupForm) {
         signupForm.addEventListener("submit", handleFormSubmit, false);
