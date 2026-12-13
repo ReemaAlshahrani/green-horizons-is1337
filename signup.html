@@ -22,9 +22,11 @@
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
                 <a href="survey.php">Survey</a>
+                <a href="about.php">About Us</a>
+                <a href="feedback.php">Feedback</a>
             </nav>
             <div>
-                <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold;">Sign in</a>
+                <a href="signin.php" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold;">Sign in</a>
                 <a href="signup.html" class="primary-button">Sign up</a>
             </div>
         </div>
@@ -37,6 +39,7 @@
             <p style="font-size: 13px; color: #555;">Fill in the form with your personal details and academic level.</p>
 
             <form id="signupForm" class="account-form" action="signup.php" method="post">
+            <form id="signupForm" class="account-form" action="signup.php" method="post" novalidate>
                 <div class="field-row">
                     <label>Full Name <input id="fullName" name="full_name" required type="text" placeholder="Your full name"></label>
                     <label>Date of Birth <input id="dob" name="dob" required type="date"></label>
@@ -112,7 +115,7 @@
                 <div id="signupMessage" style="margin-top: 10px; font-size: 13px; font-weight: bold;"></div>
 
                 <p style="text-align: center; font-size: 12px; margin-top: 10px;">
-                    Already a member? <a href="signin.html" style="color: #2d5a27; font-weight: bold;">Sign in</a>
+                    Already a member? <a href="signin.php" style="color: #2d5a27; font-weight: bold;">Sign in</a>
                 </p>
             </form>
         </div>
@@ -138,6 +141,8 @@
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
                 <a href="survey.php">Green Survey</a>
+                <a href="about.php">About Us</a>
+                <a href="feedback.php">Feedback</a>
             </div>
 
             <div>

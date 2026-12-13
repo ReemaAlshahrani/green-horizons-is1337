@@ -3,6 +3,7 @@ session_start();
 require_once "db_connect.php";
 
 $errorMessage = "";
+$welcomeMessage = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $username = trim($_POST["username"] ?? "");
@@ -31,6 +32,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         } else {
             $errorMessage = "Invalid username or password.";
+                $displayName = htmlspecialchars($row["full_name"] ?: $row["username"], ENT_QUOTES, "UTF-8");
+                $welcomeMessage = "Welcome, " . $displayName . "! Redirecting you to the survey...";
+                echo "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Signing In...</title><meta http-equiv=\"refresh\" content=\"1;url=survey.php\"><link rel=\"stylesheet\" href=\"css/style.css\"></head><body><main class=\"survey-page\"><div class=\"auth-container\"><p style=\"color: #1e6b34; font-weight: bold; font-size: 15px;\">" . $welcomeMessage . "</p><p style=\"font-size: 13px;\"><a href=\"survey.php\" style=\"color: #2d5a27; font-weight: bold;\">Click here if you are not redirected automatically</a></p></div></main></body></html>";
+                exit();
+            } else {
+                $errorMessage = "Invalid username or password. If you don't have an account yet, please sign up first.";
+            }
+        } else {
+            $errorMessage = "Account not found or invalid credentials. Please create a profile if you are not registered.";
         }
         $stmt->close();
     }
@@ -42,6 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="utf-8">
     <title>Sign In - Green Horizons</title>
     <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script src="js/signin.js"></script>
 </head>
 <body>
     <header class="header">
@@ -57,6 +68,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
                 <a href="survey.php">Survey</a>
+                <a href="about.php">About Us</a>
+                <a href="feedback.php">Feedback</a>
             </nav>
             <div>
                 <a href="signin.php" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold;">Sign in</a>
@@ -84,6 +97,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <label>Password
                     <input id="signinPassword" name="password" type="password" placeholder="Your password" required>
                 </label>
+
+            <?php if ($welcomeMessage !== ""): ?>
+                <p style="color: #1e6b34; font-weight: bold; font-size: 13px;">
+                    <?php echo htmlspecialchars($welcomeMessage, ENT_QUOTES, "UTF-8"); ?>
+                </p>
+            <?php endif; ?>
+
+            <?php if ($errorMessage !== ""): ?>
+                <p style="color: #b02a2a; font-weight: bold; font-size: 13px;">
+                    <?php echo htmlspecialchars($errorMessage, ENT_QUOTES, "UTF-8"); ?>
+                    <a href="signup.html" style="color: #2d5a27; text-decoration: underline; margin-left: 6px;">Sign up here</a>
+                </p>
+            <?php endif; ?>
+
+            <form id="signinForm" class="account-form" method="post" action="signin.php" novalidate>
+                <label>Username
+                    <input id="signinUsername" name="username" type="text" placeholder="Your username">
+                </label>
+
+                <label>Password
+                    <input id="signinPassword" name="password" type="password" placeholder="Your password">
+                </label>
+
+                <div id="signinMessage"></div>
 
                 <input id="signinBtn" class="primary-button full" type="submit" value="Sign In" style="margin-top: 10px;">
 

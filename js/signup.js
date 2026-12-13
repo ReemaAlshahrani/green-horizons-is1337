@@ -181,6 +181,11 @@ function validateForm(event) {
     return true;
 }
 
+// Handle click event on Sign-up button
+function handleSignupClick(event) {
+    return validateForm(event);
+}
+
 // Handle submit event on Sign-up form
 function handleFormSubmit(event) {
     return validateForm(event);
@@ -193,6 +198,7 @@ function start() {
     var pwdField = document.getElementById("password");
     var confirmField = document.getElementById("confirmPassword");
     var signupForm = document.getElementById("signupForm");
+    var signupBtn = document.getElementById("signupBtn");
 
     if (pwdField) {
         pwdField.addEventListener("input", handlePasswordInput, false);
