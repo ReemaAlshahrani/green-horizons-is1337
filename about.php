@@ -26,11 +26,17 @@ session_start();
             <a href="survey.php">Survey</a>
             <a href="ai_assistant.php">AI Assistant</a>
             <a href="dashboard.php">Dashboard</a>
-            <a href="feedback.php">Feedback</a>
             <a href="about.php" class="active">About Us</a>
+            <a href="feedback.php">Feedback</a>
         </nav>
         <div>
-            <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold; font-size: 13px;">Sign in</a>
+            <?php
+            if (isset($_SESSION["username"])) {
+                print("<span class='session-user'>@" . htmlspecialchars($_SESSION["username"]) . "</span>");
+            } else {
+                print("<a href='signin.php' class='signin-link'>Sign in</a>");
+            }
+            ?>
             <a href="signup.html" class="primary-button">Join the initiative</a>
         </div>
     </div>
@@ -115,6 +121,7 @@ session_start();
                 <a href="about.php">About Us</a>
                 <a href="feedback.php">Feedback</a>
                 <a href="ai_assistant.php">AI Assistant</a>
+                <a href="dashboard.php">Dashboard</a>
             </div>
 
             <div>

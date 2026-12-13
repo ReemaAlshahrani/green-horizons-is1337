@@ -921,3 +921,30 @@ footer {
   font-size: 13px;
   color: #183129;
 }
+.nav-shell { width: min(1240px, calc(100% - 32px)); gap: 16px; flex-wrap: wrap; }
+.nav-links { gap: 18px; }
+.nav-links a, .brand, .nav-shell > div:last-child { white-space: nowrap; }
+
+.feedback-list-box {
+  width: min(600px, calc(100% - 48px));
+  margin: 30px auto 0;
+  background-color: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 30px;
+}
+.rating-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.rating-badge {
+  background-color: var(--green);
+  color: white;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.feedback-stars { color: var(--green); font-size: 13px; }
+.feedback-date { color: var(--muted); font-size: 12px; }
