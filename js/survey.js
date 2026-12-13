@@ -96,15 +96,20 @@ function validateSurvey()
     return true;
 }
 
-function handleSubmitClick()
+ function handleSubmitClick( event )
 {
-    validateSurvey();
+    if ( !validateSurvey() )
+    {
+        event.preventDefault();
+    }
 }
 
 function handleSurveySubmit( event )
 {
-    event.preventDefault();
-    validateSurvey();
+    if ( !validateSurvey() )
+    {
+        event.preventDefault();
+    }
 }
 
 window.addEventListener( "load", start, false );
