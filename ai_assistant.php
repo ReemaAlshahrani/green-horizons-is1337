@@ -1,8 +1,5 @@
 <!DOCTYPE html>
-<?php
-session_start();
-?>
-<html>
+<html lang = "en">
 <head>
     <meta charset = "utf-8">
     <title>Green Horizons - AI Assistant</title>
@@ -30,13 +27,7 @@ session_start();
                 <a href="feedback.php">Feedback</a>
             </nav>
             <div>
-                <?php
-                if (isset($_SESSION["username"]) && $_SESSION["username"] != "") {
-                    print("<span class='session-user'>@" . htmlspecialchars($_SESSION["username"], ENT_QUOTES, "UTF-8") . "</span>");
-                } else {
-                    print("<a href='signin.php' class='signin-link'>Sign in</a>");
-                }
-                ?>
+                <a href = "signin.php" class = "signin-link">Sign in</a>
                 <a href="signup.html" class="primary-button">Join the initiative</a>
             </div>
         </div>
@@ -65,23 +56,24 @@ session_start();
                     <button type = "button" id = "q4Btn" class = "quick-btn">Eco Destinations</button>
                 </div>
 
-                <div id = "chatArea" class = "chat-area">
+                <div id = "answerBox" class = "chat-area">
                     <div class = "msg-bot">
                         <strong>GREEN HORIZONS AI:</strong><br>
-                        <?php
-                        if (isset($_SESSION["full_name"]) && $_SESSION["full_name"] != "") {
-                            print("Welcome back, <strong>" . $_SESSION["full_name"] .
-                                  "</strong>! Ask me about Saudi Vision 2030, renewable energy, tree planting, or sustainable habits.");
-                        } else {
-                            print("Hello! I am the Green Horizons AI Assistant. Ask me about Saudi Vision 2030, the Saudi Green Initiative, or everyday sustainability.");
-                        }
-                        ?>
+                        Hello! I am the Green Horizons AI Assistant. Choose a question from the list below, or press one of the quick buttons, and I will answer it.
                     </div>
                 </div>
 
-                <form id = "aiChatForm" method = "post" action = "#">
-                    <input id = "aiQuestionInput" class = "ai-input" type = "text" maxlength = "250" placeholder = "Type your sustainability question...">
-                    <button id = "aiAskBtn" class = "primary-button" type = "submit">Ask AI</button>
+                <form id = "aiChatForm" action = "#">
+                    <select id = "aiQuestionSelect" class = "ai-select">
+                        <option value = "">-- Choose a question --</option>
+                        <option value = "0">What is the Saudi Green Initiative?</option>
+                        <option value = "1">Tell me about the 10 billion trees target.</option>
+                        <option value = "2">How can students practice daily sustainability?</option>
+                        <option value = "3">Recommend sustainable destinations in Saudi Arabia.</option>
+                        <option value = "4">How can I save water in daily life?</option>
+                        <option value = "5">Why is renewable energy important?</option>
+                    </select>
+                    <input id = "aiAskBtn" class = "primary-button" type = "button" value = "Ask AI">
                     <div id = "aiChatError" class = "status-error"></div>
                 </form>
             </div>
@@ -90,7 +82,7 @@ session_start();
                 <h2>Smart Eco-Advisor</h2>
                 <p>Choose your interest area and awareness level to get a tailored recommendation.</p>
 
-                <form id = "aiAdvisorForm" method = "post" action = "#">
+                <form id = "aiAdvisorForm" action = "#">
                     <label for = "interestSelect"><strong>Primary Interest Area:</strong></label>
                     <select id = "interestSelect" name = "interestSelect" class = "ai-select">
                         <option value = "">-- Choose an interest --</option>
@@ -108,7 +100,7 @@ session_start();
                         <option value = "Advanced">Advanced</option>
                     </select>
 
-                    <button id = "advisorBtn" class = "primary-button" type = "submit">Generate Recommendation</button>
+                    <input id = "advisorBtn" class = "primary-button" type = "button" value = "Generate Recommendation">
                     <div id = "advisorError" class = "status-error"></div>
                 </form>
 
