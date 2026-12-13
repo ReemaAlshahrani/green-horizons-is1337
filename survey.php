@@ -75,8 +75,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
                 <a href="survey.php" class="active">Survey</a>
-                <a href="feedback.php">Feedback</a>
+                <a href="ai_assistant.php">AI Assistant</a>
+                <a href="dashboard.php">Dashboard</a>
                 <a href="about.php">About Us</a>
+                <a href="feedback.php">Feedback</a>
             </nav>
             <div>
                 <?php if ($username): ?>
@@ -187,8 +189,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
                 <a href="survey.php">Green Survey</a>
-                <a href="feedback.php">Feedback</a>
+                <a href="ai_assistant.php">AI Assistant</a>
+                <a href="dashboard.php">Dashboard</a>
                 <a href="about.php">About Us</a>
+                <a href="feedback.php">Feedback</a>
             </div>
 
             <div>

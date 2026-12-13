@@ -12,26 +12,28 @@ session_start();
 <body>
 
     <header class="header">
-        <div class="nav-shell">
-            <a href="index.html" class="brand">
-                <div class="brand-logos">
-                    <img src="images/imamu.png" alt="Imam University Logo">
-                    <img src="images/Vision_2030.webp" alt="Saudi Vision 2030 Logo">
-                </div>
-                <span>GREEN HORIZONS</span>
-            </a>
-            <nav class="nav-links">
-                <a href="index.html">Welcome</a>
-                <a href="sustainable.html">Sustainable Life</a>
-                <a href="survey.php">Survey</a>
-                <a href="feedback.php">Feedback</a>
-                <a href="about.php" class="active">About Us</a>
-            </nav>
-            <div>
-                <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold; font-size: 13px;">Sign in</a>
-                <a href="signup.html" class="primary-button">Join the initiative</a>
+    <div class="nav-shell">
+        <a href="index.html" class="brand">
+            <div class="brand-logos">
+                <img src="images/imamu.png" alt="Imam University Logo">
+                <img src="images/Vision_2030.webp" alt="Saudi Vision 2030 Logo">
             </div>
+            <span>GREEN HORIZONS</span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html">Welcome</a>
+            <a href="sustainable.html">Sustainable Life</a>
+            <a href="survey.php">Survey</a>
+            <a href="ai_assistant.php">AI Assistant</a>
+            <a href="dashboard.php">Dashboard</a>
+            <a href="feedback.php">Feedback</a>
+            <a href="about.php" class="active">About Us</a>
+        </nav>
+        <div>
+            <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold; font-size: 13px;">Sign in</a>
+            <a href="signup.html" class="primary-button">Join the initiative</a>
         </div>
+    </div>
     </header>
 
     <main class="survey-page">
@@ -110,14 +112,15 @@ session_start();
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
                 <a href="survey.php">Green Survey</a>
-                <a href="feedback.php">Feedback</a>
                 <a href="about.php">About Us</a>
+                <a href="feedback.php">Feedback</a>
+                <a href="ai_assistant.php">AI Assistant</a>
             </div>
 
             <div>
-                <b>CONNECT &amp; SOCIALS</b>
+                <b>CONNECT & SOCIALS</b>
                 <span style="margin-bottom: 10px;">greenhorizons@imamu.edu.sa</span>
-
+                
                 <b style="margin-top: 15px; margin-bottom: 8px; font-size: 10px; color: #a3c293;">SAUDI GREEN INITIATIVE</b>
                 <div class="social-links-list">
                     <a href="https://x.com/SgiSaudi" target="_blank" rel="noopener">X / Twitter (SGI)</a>
@@ -141,7 +144,7 @@ session_start();
         </div>
 
         <div class="footer-bottom">
-            <span>©️ 2026 Green Horizons Project · Imam Mohammad Ibn Saud Islamic University</span>
+            <span>© 2026 Green Horizons Project · Imam Mohammad Ibn Saud Islamic University</span>
             <span>For our land. For our future.</span>
         </div>
     </footer>
