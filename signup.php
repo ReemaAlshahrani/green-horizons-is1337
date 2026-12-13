@@ -105,9 +105,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
                 <a href="survey.php">Survey</a>
-            </nav>
-            <div>
-                <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold;">Sign in</a>
                 <a href="about.php">About Us</a>
                 <a href="feedback.php">Feedback</a>
             </nav>
@@ -129,7 +126,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <div style="margin-top: 16px;">
                 <?php if ($isSuccess): ?>
-                    <a href="signin.html" class="primary-button">Go to Sign In</a>
                     <a href="signin.php" class="primary-button">Go to Sign In</a>
                     <a href="index.html" style="margin-left: 12px; color: #2d5a27; font-weight: bold;">Back to Welcome</a>
                 <?php else: ?>

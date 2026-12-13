@@ -209,6 +209,10 @@ function start() {
     if (signupForm) {
         signupForm.addEventListener("submit", handleFormSubmit, false);
     }
+    if (signupBtn) {
+        signupBtn.addEventListener("click", handleSignupClick, false);
+    }
 }
 
+window.addEventListener("load", start, false);
 window.addEventListener("load", start, false);

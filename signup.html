@@ -38,23 +38,22 @@
             <h2 style="color: #173f24; margin-top: 0;">Create Your Profile</h2>
             <p style="font-size: 13px; color: #555;">Fill in the form with your personal details and academic level.</p>
 
-            <form id="signupForm" class="account-form" action="signup.php" method="post">
             <form id="signupForm" class="account-form" action="signup.php" method="post" novalidate>
                 <div class="field-row">
-                    <label>Full Name <input id="fullName" name="full_name" required type="text" placeholder="Your full name"></label>
-                    <label>Date of Birth <input id="dob" name="dob" required type="date"></label>
+                    <label>Full Name <input id="fullName" name="full_name" type="text" placeholder="Your full name"></label>
+                    <label>Date of Birth <input id="dob" name="dob" type="date"></label>
                 </div>
 
                 <div class="field-row">
                     <label>Gender
-                        <select id="gender" name="gender" required>
+                        <select id="gender" name="gender">
                             <option value="" disabled selected>Select</option>
                             <option value="Female">Female</option>
                             <option value="Male">Male</option>
                         </select>
                     </label>
                     <label>Academic Level
-                        <select id="academicLevel" name="academic_level" required>
+                        <select id="academicLevel" name="academic_level">
                             <option value="" disabled selected>Select</option>
                             <option value="Undergraduate">Undergraduate</option>
                             <option value="Graduate">Graduate</option>
@@ -63,9 +62,9 @@
                 </div>
 
                 <div class="field-row">
-                    <label>College <input id="college" name="college" required type="text" placeholder="e.g., CCIS"></label>
+                    <label>College <input id="college" name="college" type="text" placeholder="e.g., CCIS"></label>
                     <label>Home City
-                        <select id="homeCity" name="home_city" required>
+                        <select id="homeCity" name="home_city">
                             <option value="" disabled selected>Select city</option>
                             <option value="Riyadh">Riyadh</option>
                             <option value="Jeddah">Jeddah</option>
@@ -76,12 +75,12 @@
                 </div>
 
                 <div class="field-row">
-                    <label>Username <input id="username" name="username" required type="text" placeholder="Username"></label>
-                    <label>Password <input id="password" name="password" required type="password" minlength="8" placeholder="At least 8 chars"></label>
+                    <label>Username <input id="username" name="username" type="text" placeholder="Username"></label>
+                    <label>Password <input id="password" name="password" type="password" placeholder="At least 8 chars"></label>
                 </div>
 
                 <div class="field-row">
-                    <label>Re-enter Password <input id="confirmPassword" name="confirm_password" required type="password" minlength="8" placeholder="Re-enter password"></label>
+                    <label>Re-enter Password <input id="confirmPassword" name="confirm_password" type="password" placeholder="Re-enter password"></label>
                     <div style="display: flex; flex-direction: column; justify-content: center; font-size: 12px;">
                         <span id="passwordFeedback" style="color: #555;">At least 8 chars, 1 uppercase, 1 number</span>
                         <span id="confirmFeedback" style="margin-top: 4px;"></span>
@@ -105,7 +104,7 @@
                             <strong id="captchaCode" style="display: inline-block; padding: 6px 12px; background-color: #eef4ed; border: 1px solid #2d5a27; border-radius: 4px; letter-spacing: 3px; margin-left: 6px;"></strong>
                         </label>
                         <label style="margin: 0;">Enter Captcha
-                            <input id="captchaInput" required type="text" placeholder="Enter code shown">
+                            <input id="captchaInput" type="text" placeholder="Enter code shown">
                         </label>
                     </div>
                 </fieldset>

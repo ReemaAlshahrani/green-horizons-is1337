@@ -23,15 +23,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $_SESSION["user_id"] = $row["id"];
                 $_SESSION["username"] = $row["username"];
                 $_SESSION["full_name"] = $row["full_name"];
-
                 $stmt->close();
-                header("Location: survey.php");
-                exit();
-            } else {
-                $errorMessage = "Invalid username or password.";
-            }
-        } else {
-            $errorMessage = "Invalid username or password.";
+
                 $displayName = htmlspecialchars($row["full_name"] ?: $row["username"], ENT_QUOTES, "UTF-8");
                 $welcomeMessage = "Welcome, " . $displayName . "! Redirecting you to the survey...";
                 echo "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Signing In...</title><meta http-equiv=\"refresh\" content=\"1;url=survey.php\"><link rel=\"stylesheet\" href=\"css/style.css\"></head><body><main class=\"survey-page\"><div class=\"auth-container\"><p style=\"color: #1e6b34; font-weight: bold; font-size: 15px;\">" . $welcomeMessage . "</p><p style=\"font-size: 13px;\"><a href=\"survey.php\" style=\"color: #2d5a27; font-weight: bold;\">Click here if you are not redirected automatically</a></p></div></main></body></html>";
@@ -82,21 +75,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="auth-container">
             <h2 style="color: #173f24; margin-top: 0;">Sign In</h2>
             <p style="font-size: 13px; color: #555;">Log in with your username and password to access the survey.</p>
-
-            <?php if ($errorMessage !== ""): ?>
-                <p style="color: #b02a2a; font-weight: bold; font-size: 13px;">
-                    <?php echo htmlspecialchars($errorMessage, ENT_QUOTES, "UTF-8"); ?>
-                </p>
-            <?php endif; ?>
-
-            <form id="signinForm" class="account-form" method="post" action="signin.php">
-                <label>Username
-                    <input id="signinUsername" name="username" type="text" placeholder="Your username" required>
-                </label>
-
-                <label>Password
-                    <input id="signinPassword" name="password" type="password" placeholder="Your password" required>
-                </label>
 
             <?php if ($welcomeMessage !== ""): ?>
                 <p style="color: #1e6b34; font-weight: bold; font-size: 13px;">
