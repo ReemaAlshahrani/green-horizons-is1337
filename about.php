@@ -53,7 +53,7 @@ session_start();
 
             <div class="slideshow-container">
                 <div class="cv-slide fade-slide">
-                    <h3>Developer 1: [Wejdan]</h3>
+                    <h3>Developer 1: Wejdan</h3>
                     <ul>
                         <li><strong>Degree / Major:</strong> B.Sc. in Computer Information Systems (CCIS, IMSIU)</li>
                         <li><strong>Interests:</strong> UI consistency, authentication workflows, relational databases</li>
@@ -62,7 +62,7 @@ session_start();
                 </div>
 
                 <div class="cv-slide fade-slide">
-                    <h3>Developer 2: [Munira]</h3>
+                    <h3>Developer 2: Munira</h3>
                     <ul>
                         <li><strong>Degree / Major:</strong> B.Sc. in Computer Information Systems (CCIS, IMSIU)</li>
                         <li><strong>Interests:</strong> Interactive web forms, PHP/MySQL backend, user feedback systems</li>
@@ -71,7 +71,7 @@ session_start();
                 </div>
 
                 <div class="cv-slide fade-slide">
-                    <h3>Developer 3: [Reema]</h3>
+                    <h3>Developer 3: Reema</h3>
                     <ul>
                         <li><strong>Degree / Major:</strong> B.Sc. in Computer Information Systems (CCIS, IMSIU)</li>
                         <li><strong>Interests:</strong> AI assistants, data visualization, personalized dashboards</li>

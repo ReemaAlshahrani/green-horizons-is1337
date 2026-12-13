@@ -2,47 +2,52 @@
 session_start();
 require_once "db_connect.php";
 
-$userId = isset($_SESSION["user_id"]) ? (int)$_SESSION["user_id"] : null;
+$userId = isset($_SESSION["user_id"]) ? (int)$_SESSION["user_id"] : 0;
 $username = $_SESSION["username"] ?? null;
+$isLoggedIn = ($userId > 0);
 $serverMessage = "";
 $isSuccess = false;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $topicsArr = isset($_POST["topic"]) && is_array($_POST["topic"])
-        ? array_map("trim", $_POST["topic"])
-        : [];
-    $practicesArr = isset($_POST["practice"]) && is_array($_POST["practice"])
-        ? array_map("trim", $_POST["practice"])
-        : [];
-    $awarenessLevel = trim($_POST["awarenessLevel"] ?? "");
-    $writtenFeedback = trim($_POST["writtenFeedback"] ?? "");
-
-    if (empty($topicsArr) && empty($practicesArr)) {
-        $serverMessage = "Please select at least one environmental topic or sustainable practice.";
-    } elseif ($awarenessLevel === "") {
-        $serverMessage = "Please select your sustainability awareness level.";
-    } elseif ($writtenFeedback === "") {
-        $serverMessage = "Please enter your written feedback.";
+    if (!$isLoggedIn) {
+        $serverMessage = "Please sign in first before submitting the survey.";
     } else {
-        $topicsStr = !empty($topicsArr) ? implode(", ", $topicsArr) : "None selected";
-        $practicesStr = !empty($practicesArr) ? implode(", ", $practicesArr) : "None selected";
+        $topicsArr = isset($_POST["topic"]) && is_array($_POST["topic"])
+            ? array_map("trim", $_POST["topic"])
+            : [];
+        $practicesArr = isset($_POST["practice"]) && is_array($_POST["practice"])
+            ? array_map("trim", $_POST["practice"])
+            : [];
+        $awarenessLevel = trim($_POST["awarenessLevel"] ?? "");
+        $writtenFeedback = trim($_POST["writtenFeedback"] ?? "");
 
-        $stmt = $conn->prepare(
-            "INSERT INTO surveys (user_id, topics, practices, awareness_level, written_feedback)
-             VALUES (?, ?, ?, ?, ?)"
-        );
-
-        if ($stmt) {
-            $stmt->bind_param("issss", $userId, $topicsStr, $practicesStr, $awarenessLevel, $writtenFeedback);
-            if ($stmt->execute()) {
-                $isSuccess = true;
-                $serverMessage = "Thank you for completing the Green Horizons environmental awareness survey. Your responses have been saved.";
-            } else {
-                $serverMessage = "Error saving survey: " . htmlspecialchars($stmt->error);
-            }
-            $stmt->close();
+        if (empty($topicsArr) && empty($practicesArr)) {
+            $serverMessage = "Please select at least one environmental topic or sustainable practice.";
+        } elseif ($awarenessLevel === "") {
+            $serverMessage = "Please select your sustainability awareness level.";
+        } elseif ($writtenFeedback === "") {
+            $serverMessage = "Please enter your written feedback.";
         } else {
-            $serverMessage = "Failed to prepare survey insert statement.";
+            $topicsStr = !empty($topicsArr) ? implode(", ", $topicsArr) : "None selected";
+            $practicesStr = !empty($practicesArr) ? implode(", ", $practicesArr) : "None selected";
+
+            $stmt = $conn->prepare(
+                "INSERT INTO surveys (user_id, topics, practices, awareness_level, written_feedback)
+                 VALUES (?, ?, ?, ?, ?)"
+            );
+
+            if ($stmt) {
+                $stmt->bind_param("issss", $userId, $topicsStr, $practicesStr, $awarenessLevel, $writtenFeedback);
+                if ($stmt->execute()) {
+                    $isSuccess = true;
+                    $serverMessage = "Thank you for completing the Green Horizons environmental awareness survey. Your responses have been saved.";
+                } else {
+                    $serverMessage = "Error saving survey: " . htmlspecialchars($stmt->error);
+                }
+                $stmt->close();
+            } else {
+                $serverMessage = "Failed to prepare survey insert statement.";
+            }
         }
     }
 }
@@ -99,59 +104,68 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             </p>
         </div>
 
-        <form id="surveyForm" class="survey-form" method="post" action="survey.php">
-            <?php if ($username): ?>
-                <p style="font-size: 12px; color: #2d5a27; margin-top: 0;">
-                    Submitting as: <strong><?php echo htmlspecialchars($username); ?></strong>
+        <?php if (!$isLoggedIn): ?>
+            <div class="survey-form" style="text-align: center; margin-bottom: 20px;">
+                <p class="status-error" style="margin-top: 0;">
+                    You must be signed in to access and submit the survey.
                 </p>
-            <?php endif; ?>
-
-            <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 0;">Step 1: Environmental Topics</h3>
-            <div class="practice-grid">
-                <label class="practice"><input type="checkbox" name="topic[]" value="climate"> Climate change</label>
-                <label class="practice"><input type="checkbox" name="topic[]" value="wildlife"> Wildlife protection</label>
-                <label class="practice"><input type="checkbox" name="topic[]" value="marine"> Marine life</label>
-                <label class="practice"><input type="checkbox" name="topic[]" value="renewable"> Renewable energy</label>
+                <a href="signin.html" class="primary-button" style="display: inline-block; margin-top: 10px;">Go to Sign In</a>
             </div>
-
-            <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 20px;">Step 2: Sustainable Practices</h3>
-            <div class="practice-grid">
-                <label class="practice"><input type="checkbox" name="practice[]" value="water"> Conserve water</label>
-                <label class="practice"><input type="checkbox" name="practice[]" value="energy"> Save energy</label>
-                <label class="practice"><input type="checkbox" name="practice[]" value="recycle"> Sort &amp; recycle</label>
-                <label class="practice"><input type="checkbox" name="practice[]" value="trees"> Plant native trees</label>
-            </div>
-
-            <div id="selectionStatus"></div>
-
-            <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 20px;">Step 3: Awareness Level &amp; Written Feedback</h3>
-            <label style="display: block; margin-top: 10px; font-size: 13px; font-weight: bold;">
-                Sustainability awareness level:
-                <select id="awarenessLevel" name="awarenessLevel" style="width: 100%; margin-top: 5px; box-sizing: border-box;">
-                    <option value="">Select level</option>
-                    <option value="Beginner">Beginner</option>
-                    <option value="Intermediate">Intermediate</option>
-                    <option value="Advanced">Advanced</option>
-                </select>
-            </label>
-
-            <label style="display: block; margin-top: 15px; font-size: 13px; font-weight: bold;">
-                Provide your written feedback:
-                <textarea id="writtenFeedback" name="writtenFeedback" placeholder="Write your thoughts here..." rows="4" style="width: 100%; margin-top: 5px; box-sizing: border-box;"></textarea>
-            </label>
-
-            <div id="surveyMessage">
-                <?php if ($serverMessage !== ""): ?>
-                    <p class="<?php echo $isSuccess ? 'status-success' : 'status-error'; ?>">
-                        <?php echo htmlspecialchars($serverMessage); ?>
+        <?php else: ?>
+            <form id="surveyForm" class="survey-form" method="post" action="survey.php">
+                <?php if ($username): ?>
+                    <p style="font-size: 12px; color: #2d5a27; margin-top: 0;">
+                        Submitting as: <strong><?php echo htmlspecialchars($username); ?></strong>
                     </p>
                 <?php endif; ?>
-            </div>
 
-            <div style="margin-top: 20px; text-align: right;">
-                <button id="surveySubmitBtn" class="primary-button" type="submit">Submit My Green Pledge</button>
-            </div>
-        </form>
+                <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 0;">Step 1: Environmental Topics</h3>
+                <div class="practice-grid">
+                    <label class="practice"><input type="checkbox" name="topic[]" value="climate"> Climate change</label>
+                    <label class="practice"><input type="checkbox" name="topic[]" value="wildlife"> Wildlife protection</label>
+                    <label class="practice"><input type="checkbox" name="topic[]" value="marine"> Marine life</label>
+                    <label class="practice"><input type="checkbox" name="topic[]" value="renewable"> Renewable energy</label>
+                </div>
+
+                <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 20px;">Step 2: Sustainable Practices</h3>
+                <div class="practice-grid">
+                    <label class="practice"><input type="checkbox" name="practice[]" value="water"> Conserve water</label>
+                    <label class="practice"><input type="checkbox" name="practice[]" value="energy"> Save energy</label>
+                    <label class="practice"><input type="checkbox" name="practice[]" value="recycle"> Sort &amp; recycle</label>
+                    <label class="practice"><input type="checkbox" name="practice[]" value="trees"> Plant native trees</label>
+                </div>
+
+                <div id="selectionStatus"></div>
+
+                <h3 style="font-size: 15px; color: #2d5a27; border-bottom: 1px solid var(--line); padding-bottom: 5px; margin-top: 20px;">Step 3: Awareness Level &amp; Written Feedback</h3>
+                <label style="display: block; margin-top: 10px; font-size: 13px; font-weight: bold;">
+                    Sustainability awareness level:
+                    <select id="awarenessLevel" name="awarenessLevel" style="width: 100%; margin-top: 5px; box-sizing: border-box;">
+                        <option value="">Select level</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </label>
+
+                <label style="display: block; margin-top: 15px; font-size: 13px; font-weight: bold;">
+                    Provide your written feedback:
+                    <textarea id="writtenFeedback" name="writtenFeedback" placeholder="Write your thoughts here..." rows="4" style="width: 100%; margin-top: 5px; box-sizing: border-box;"></textarea>
+                </label>
+
+                <div id="surveyMessage">
+                    <?php if ($serverMessage !== ""): ?>
+                        <p class="<?php echo $isSuccess ? 'status-success' : 'status-error'; ?>">
+                            <?php echo htmlspecialchars($serverMessage); ?>
+                        </p>
+                    <?php endif; ?>
+                </div>
+
+                <div style="margin-top: 20px; text-align: right;">
+                    <button id="surveySubmitBtn" class="primary-button" type="submit">Submit My Green Pledge</button>
+                </div>
+            </form>
+        <?php endif; ?>
     </main>
 
     <footer>
