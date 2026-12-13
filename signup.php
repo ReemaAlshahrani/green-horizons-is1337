@@ -100,7 +100,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <nav class="nav-links">
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
-                <a href="survey.html">Survey</a>
+                <a href="survey.php">Survey</a>
             </nav>
             <div>
                 <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold;">Sign in</a>

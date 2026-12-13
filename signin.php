@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $_SESSION["full_name"] = $row["full_name"];
 
                 $stmt->close();
-                header("Location: survey.html");
+                header("Location: survey.php");
                 exit();
             } else {
                 $errorMessage = "Invalid username or password.";
@@ -56,7 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <nav class="nav-links">
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
-                <a href="survey.html">Survey</a>
+                <a href="survey.php">Survey</a>
             </nav>
             <div>
                 <a href="signin.php" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold;">Sign in</a>
