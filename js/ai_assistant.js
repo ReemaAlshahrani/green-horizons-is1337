@@ -1,5 +1,3 @@
-// AI Eco-Assistant and Smart Recommendation script
-
 var chatForm;
 var questionInput;
 var chatError;
