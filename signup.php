@@ -35,6 +35,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $message = "Passwords do not match.";
     } elseif (strlen($password) < 8) {
         $message = "Password must be at least 8 characters long.";
+    } elseif (!preg_match('/[A-Z]/', $password)) {
+        $message = "Password must include at least one uppercase letter.";
+    } elseif (!preg_match('/[0-9]/', $password)) {
+        $message = "Password must include at least one number.";
     } else {
         // Check if username already exists
         $checkStmt = $conn->prepare("SELECT id FROM users WHERE username = ? LIMIT 1");
@@ -101,9 +105,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <a href="index.html">Welcome</a>
                 <a href="sustainable.html">Sustainable Life</a>
                 <a href="survey.php">Survey</a>
+                <a href="about.php">About Us</a>
+                <a href="feedback.php">Feedback</a>
             </nav>
             <div>
-                <a href="signin.html" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold;">Sign in</a>
+                <a href="signin.php" style="color: #2d5a27; text-decoration: none; margin-right: 15px; font-weight: bold;">Sign in</a>
                 <a href="signup.html" class="primary-button">Sign up</a>
             </div>
         </div>
@@ -120,7 +126,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <div style="margin-top: 16px;">
                 <?php if ($isSuccess): ?>
-                    <a href="signin.html" class="primary-button">Go to Sign In</a>
+                    <a href="signin.php" class="primary-button">Go to Sign In</a>
                     <a href="index.html" style="margin-left: 12px; color: #2d5a27; font-weight: bold;">Back to Welcome</a>
                 <?php else: ?>
                     <a href="signup.html" class="primary-button">Back to Sign Up Form</a>
